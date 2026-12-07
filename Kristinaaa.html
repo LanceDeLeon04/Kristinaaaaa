@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tara, Gala!!!</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff8fb8;
+    --hot: #ff5c9e;
+    --blush: #ffe3ee;
+    --lilac: #e9d5ff;
+    --cream: #fff7fb;
+    --text: #a8326a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(circle at 15% 20%, #ffd1e6 0, transparent 45%),
+      radial-gradient(circle at 85% 80%, var(--lilac) 0, transparent 45%),
+      linear-gradient(160deg, var(--cream), var(--blush));
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* floating hearts & sparkles */
+  .float { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .float span {
+    position: absolute; bottom: -40px; opacity: .7;
+    animation: rise linear infinite;
+  }
+  @keyframes rise {
+    to { transform: translateY(-115vh) rotate(40deg); opacity: 0; }
+  }
+
+  .card {
+    position: relative; z-index: 2;
+    background: rgba(255,255,255,.88);
+    border: 3px dashed var(--pink);
+    border-radius: 36px;
+    padding: 36px 28px 40px;
+    width: min(92vw, 440px);
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(255, 92, 158, .25);
+  }
+  .bow { font-size: 54px; animation: bob 2.2s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-8px) rotate(6deg); } }
+
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-weight: 400;
+    font-size: clamp(28px, 7vw, 38px);
+    line-height: 1.3;
+    margin: 8px 0 10px;
+    color: var(--hot);
+    text-shadow: 2px 2px 0 #fff;
+  }
+  p.sub { font-weight: 700; font-size: 16px; margin-bottom: 28px; opacity: .85; }
+
+  .buttons { display: flex; gap: 16px; justify-content: center; align-items: center; min-height: 64px; }
+
+  button {
+    font-family: inherit; font-weight: 700; border: none; cursor: pointer;
+    border-radius: 999px; transition: transform .15s, font-size .25s, padding .25s;
+  }
+  #yes {
+    background: linear-gradient(135deg, var(--hot), var(--pink));
+    color: #fff; font-size: 20px; padding: 14px 34px;
+    box-shadow: 0 6px 0 #d63a7f, 0 10px 20px rgba(255,92,158,.4);
+    z-index: 5;
+  }
+  #yes:active { transform: translateY(4px); box-shadow: 0 2px 0 #d63a7f; }
+  #no {
+    background: #fff; color: var(--text); font-size: 18px; padding: 12px 28px;
+    border: 3px solid var(--pink);
+    box-shadow: 0 5px 0 var(--pink);
+    transition: left .25s ease-out, top .25s ease-out;
+    z-index: 10;
+  }
+  #no.run { position: fixed; }
+
+  /* yes takes over the whole screen */
+  #yes.full {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    border-radius: 0; font-size: clamp(40px, 12vw, 120px);
+    padding: 0; box-shadow: none;
+    font-family: 'Pacifico', cursive; font-weight: 400;
+    z-index: 50;
+  }
+
+  /* success screen */
+  #win {
+    position: fixed; inset: 0; z-index: 100; display: none;
+    flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 24px;
+    background: linear-gradient(160deg, #ffd1e6, var(--lilac));
+  }
+  #win.show { display: flex; animation: pop .5s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } }
+  #win h2 { font-family: 'Pacifico', cursive; font-weight: 400; font-size: clamp(34px, 9vw, 56px); color: var(--hot); text-shadow: 3px 3px 0 #fff; }
+  #win p { font-size: 20px; font-weight: 700; margin-top: 14px; }
+  #win .big { font-size: 80px; margin-bottom: 10px; animation: bob 1.6s ease-in-out infinite; }
+
+  /* ---------- details screens ---------- */
+  #win { justify-content: flex-start; overflow-y: auto; padding: 20px 16px 40px; }
+  .sheet { margin: auto 0; width: min(100%, 460px); text-align: center; }
+  .sheet[hidden] { display: none; }
+  .sheet .tree { font-size: 54px; animation: bob 2.2s ease-in-out infinite; }
+  .sheet h2 { font-size: clamp(32px, 9vw, 46px); }
+  .sheet .lead { font-size: 17px; font-weight: 700; margin: 6px 0 18px; }
+
+  .panel {
+    background: rgba(255,255,255,.85); border: 3px dashed var(--pink);
+    border-radius: 28px; padding: 18px 18px 20px; margin-bottom: 16px; text-align: left;
+    box-shadow: 0 8px 24px rgba(255,92,158,.15);
+  }
+  .lbl { font-weight: 700; font-size: 16px; margin: 0 0 8px; color: var(--hot); }
+  .lbl.small { margin-top: 16px; font-size: 14px; }
+  .panel input[type=date], .panel input[type=time], .panel input[type=text] {
+    width: 100%; font: inherit; font-weight: 700; color: var(--text);
+    padding: 12px 14px; border-radius: 16px; border: 2.5px solid var(--pink);
+    background: #fff; outline: none; margin-bottom: 14px;
+  }
+  .panel input:focus { border-color: var(--hot); box-shadow: 0 0 0 4px rgba(255,92,158,.2); }
+  .panel input[type=text] { margin: 12px 0 0; }
+  .panel input[hidden] { display: none; }
+
+  .mayor {
+    width: 100%; display: flex; align-items: center; gap: 12px; text-align: left;
+    background: #fff; color: var(--text); border: 3px solid var(--pink);
+    border-radius: 20px; padding: 12px 14px; border-radius: 22px;
+    transition: transform .15s, background .2s;
+  }
+  .mayor .ico { font-size: 34px; }
+  .mayor b { display: block; font-size: 17px; }
+  .mayor small { display: block; font-weight: 500; font-size: 13px; opacity: .85; margin-top: 2px; }
+  .mayor .tick {
+    margin-left: auto; width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center; color: #fff; background: transparent;
+    border: 2.5px solid var(--pink); font-size: 15px; flex: none;
+  }
+  .mayor.on { background: linear-gradient(135deg, #fff0f7, var(--blush)); border-color: var(--hot); }
+  .mayor.on .tick { background: var(--hot); border-color: var(--hot); }
+
+  .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .chip {
+    display: flex; align-items: center; gap: 8px; padding: 12px 14px; font-size: 15px;
+    background: #fff; color: var(--text); border: 2.5px solid var(--pink); border-radius: 18px;
+    text-align: left;
+  }
+  .chip span { font-size: 24px; }
+  .chip.on { background: var(--hot); color: #fff; border-color: var(--hot); transform: scale(1.03); }
+
+  .confirm {
+    background: linear-gradient(135deg, var(--hot), var(--pink)); color: #fff;
+    font-size: 19px; padding: 14px 32px;
+    box-shadow: 0 6px 0 #d63a7f, 0 10px 20px rgba(255,92,158,.4);
+  }
+  .confirm:active { transform: translateY(4px); box-shadow: 0 2px 0 #d63a7f; }
+  .ghost { background: #fff; color: var(--text); border: 3px solid var(--pink); font-size: 16px; padding: 11px 22px; }
+  .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .err { color: #d63a7f; font-weight: 700; margin-bottom: 10px; }
+  .err[hidden], .ok[hidden] { display: none; }
+  .ok { margin-top: 14px; font-weight: 700; }
+
+  .ticket {
+    background: #fff; border: 3px dashed var(--hot); border-radius: 28px;
+    padding: 22px 18px; margin: 16px 0 14px; box-shadow: 0 10px 28px rgba(255,92,158,.25);
+  }
+  .ticket .see { font-weight: 700; opacity: .8; }
+  .ticket .when { font-family: 'Pacifico', cursive; font-size: clamp(26px, 7vw, 34px); color: var(--hot); margin: 6px 0 2px; line-height: 1.3; }
+  .ticket .at { font-size: 22px; font-weight: 700; }
+  /* page-by-page, no scrolling */
+  #win { overflow-y: auto; -webkit-overflow-scrolling: touch; height: 100dvh; align-items: center; justify-content: flex-start; padding: 16px 16px 32px; }
+  .sheet { margin: auto 0; }
+  .sheet .lead { margin: 4px 0 10px; }
+  .panel { margin-bottom: 14px; }
+  .panel[hidden], .ghost[hidden] { display: none; }
+  .dots { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--pink); transition: all .25s; }
+  .dots i.on { background: var(--hot); border-color: var(--hot); width: 26px; border-radius: 99px; }
+  @media (max-height: 700px) {
+    .sheet .tree { font-size: 38px; }
+    .sheet h2 { font-size: 28px; }
+    .sheet .lead { font-size: 15px; margin-bottom: 6px; }
+    .panel { padding: 12px 14px 14px; margin-bottom: 10px; }
+    .chip { padding: 8px 12px; } .chip span { font-size: 20px; }
+    .mayor { padding: 8px 12px; } .mayor .ico { font-size: 28px; }
+    .lbl.small { margin-top: 10px; }
+    .ticket { padding: 14px; margin: 8px 0; }
+  }
+  .yn { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .ticket .plan.pick { margin-top: 10px; padding-top: 10px; }
+  .ticket .plan { margin-top: 14px; padding-top: 14px; border-top: 2px dotted var(--pink); font-weight: 700; font-size: 17px; }
+</style>
+</head>
+<body>
+
+<div class="float" id="float"></div>
+
+<div class="card">
+  <div class="bow">🎀</div>
+  <h1>Tina, wanna hang out after midterms?</h1>
+  <p class="sub">you've earned a break 🌸📚✨</p>
+  <div class="buttons">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 💔</button>
+  </div>
+</div>
+
+<div id="win">
+  <!-- STEP 2: details form -->
+  <div class="sheet" id="formView">
+    <div class="tree">🎄</div>
+    <h2 id="stepTitle">Yay Tina!! 🎉</h2>
+    <p class="lead" id="stepLead">Pre-Christmas Gala hehe ✨</p>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+
+    <div class="panel" data-step="1">
+      <label class="lbl" for="date">📅 Which day?</label>
+      <input type="date" id="date">
+
+      <label class="lbl" for="time">⏰ What time?</label>
+      <input type="time" id="time" value="18:00">
+    </div>
+
+    <div class="panel" data-step="2" hidden>
+      <div class="lbl">💭 What would you like?</div>
+
+      <button type="button" class="mayor on" id="mayor">
+        <span class="ico">👑</span>
+        <span><b>Mayor's Call</b><small>I decide coz I know u don't wanna decide 😆</small></span>
+        <span class="tick">✓</span>
+      </button>
+
+      <div class="lbl small">or if you have a preference 🌷</div>
+      <div class="chips" id="chips">
+        <button type="button" class="chip" data-v="Fine Dining"><span>🍽️</span>Fine Dining</button>
+        <button type="button" class="chip" data-v="Picnic"><span>🧺</span>Picnic</button>
+        <button type="button" class="chip" data-v="Movie"><span>🎬</span>Movie</button>
+        <button type="button" class="chip" data-v="Coffee"><span>☕</span>Coffee</button>
+        <button type="button" class="chip" data-v="Museum"><span>🖼️</span>Museum</button>
+        <button type="button" class="chip" data-v="Mall"><span>🛍️</span>Malls</button>
+        <button type="button" class="chip" data-v="Dessert"><span>🍰</span>Dessert</button>
+        <button type="button" class="chip" data-v="Street Food"><span>🍢</span>Street Food</button>
+        <button type="button" class="chip" data-v="Christmas Lights"><span>🎄</span>Xmas Lights</button>
+        <button type="button" class="chip" data-v="Karaoke"><span>🎤</span>Karaoke</button>
+        <button type="button" class="chip" data-v="Arcade"><span>🎮</span>Arcade</button>
+        <button type="button" class="chip" data-v="Bowling"><span>🎳</span>Bowling</button>
+        <button type="button" class="chip" data-v="Park Walk"><span>🌳</span>Park Walk</button>
+        <button type="button" class="chip" data-v="Art Activity"><span>🎨</span>Art Activity</button>
+        <button type="button" class="chip" data-v="Others"><span>✨</span>Others</button>
+      </div>
+      <input type="text" id="other" placeholder="Tell me what you have in mind 💭" maxlength="80" hidden>
+    </div>
+
+    <div class="panel" data-step="3" hidden>
+      <div class="lbl">🚗 Do you want me to pick you up?</div>
+      <div class="yn">
+        <button type="button" class="chip" id="pickYes"><span>🚗</span>Yes please</button>
+        <button type="button" class="chip" id="pickNo"><span>🚶‍♀️</span>No, I'll go there</button>
+      </div>
+      <input type="text" id="pickLoc" placeholder="📍 Pick-up location" maxlength="120" hidden>
+    </div>
+
+    <p class="err" id="err" hidden>Pick a date first 🥺</p>
+    <div class="row">
+      <button type="button" class="ghost" id="back" hidden>← Back</button>
+      <button type="button" class="confirm" id="confirm">Next 💕</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: confirmation -->
+  <div class="sheet" id="doneView" hidden>
+    <div class="tree">💕</div>
+    <h2>Yay, it's a plan!</h2>
+    <div class="ticket">
+      <div class="see">See you on</div>
+      <div class="when" id="seeDate">—</div>
+      <div class="at" id="seeTime">—</div>
+      <div class="plan" id="seePlan">—</div>
+      <div class="plan pick" id="seePick">—</div>
+    </div>
+    <p class="lead">Screenshot this or send it to me 🌸</p>
+    <div class="row">
+      <button type="button" class="confirm" id="share">Send to me 📩</button>
+      <button type="button" class="ghost" id="edit">Edit ✏️</button>
+    </div>
+    <p class="ok" id="sent" hidden>Sent to me too! 💌</p>
+    <p class="ok" id="copied" hidden>Copied! Paste it in our chat 💖</p>
+  </div>
+</div>
+
+<script>
+  // floating hearts
+  const emojis = ['💖','💗','🌸','✨','🎀','💕','🩷','🦋'];
+  const f = document.getElementById('float');
+  for (let i = 0; i < 28; i++) {
+    const s = document.createElement('span');
+    s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.fontSize = 14 + Math.random() * 26 + 'px';
+    s.style.animationDuration = 8 + Math.random() * 10 + 's';
+    s.style.animationDelay = -Math.random() * 15 + 's';
+    f.appendChild(s);
+  }
+
+  const yes = document.getElementById('yes');
+  const no = document.getElementById('no');
+  const win = document.getElementById('win');
+  const noLines = ['No 🙈','Oops 🫣','Missed me 💨','Hehe 🌸','Try again ✨','So close 😆','Nope 🎀','Whoops 🦋'];
+  let dodges = 0;
+  const MAX = 8;
+
+  function dodge(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    dodges++;
+
+    // grow yes
+    const size = 20 + dodges * 9;
+    yes.style.fontSize = size + 'px';
+    yes.style.padding = (14 + dodges * 7) + 'px ' + (34 + dodges * 14) + 'px';
+
+    if (dodges >= MAX) {
+      yes.classList.add('full');
+      yes.style.fontSize = '';
+      yes.style.padding = '';
+      yes.textContent = 'YES 💖';
+      no.style.display = 'none';
+      return;
+    }
+
+    // switch to fixed positioning, starting exactly where it currently is
+    if (!no.classList.contains('run')) {
+      const r = no.getBoundingClientRect();
+      no.style.left = r.left + 'px';
+      no.style.top = r.top + 'px';
+      no.classList.add('run');
+      no.offsetWidth; // force reflow so the move animates
+    }
+
+    no.textContent = noLines[dodges % noLines.length];
+
+    // jump to a random spot, always fully inside the visible screen
+    const vw = document.documentElement.clientWidth;
+    const vh = window.innerHeight;
+    const w = no.offsetWidth, h = no.offsetHeight, pad = 16;
+    const maxX = Math.max(pad, vw - w - pad);
+    const maxY = Math.max(pad, vh - h - pad);
+    no.style.left = Math.min(maxX, pad + Math.random() * (maxX - pad)) + 'px';
+    no.style.top = Math.min(maxY, pad + Math.random() * (maxY - pad)) + 'px';
+  }
+
+  // dodges only when tapped / clicked, not on hover
+  no.addEventListener('pointerdown', dodge);
+  no.addEventListener('click', dodge); // keyboard Enter/Space
+
+  yes.addEventListener('click', () => {
+    win.classList.add('show');
+    win.scrollTop = 0;
+  });
+
+  /* ---------- details form ---------- */
+  const $ = id => document.getElementById(id);
+  const dateEl = $('date'), timeEl = $('time'), mayor = $('mayor'),
+        chips = [...document.querySelectorAll('.chip')], other = $('other'),
+        err = $('err');
+
+  // no dates in the past
+  const t = new Date();
+  dateEl.min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+
+  mayor.addEventListener('click', () => {
+    mayor.classList.add('on');
+    chips.forEach(c => c.classList.remove('on'));
+    other.hidden = true;
+  });
+  chips.forEach(c => c.addEventListener('click', () => {
+    c.classList.toggle('on');
+    const any = chips.some(x => x.classList.contains('on'));
+    mayor.classList.toggle('on', !any);
+    other.hidden = !chips.find(x => x.dataset.v === 'Others').classList.contains('on');
+  }));
+
+  function planText() {
+    if (mayor.classList.contains('on')) return "👑 Mayor's Call — I'll decide!";
+    const picks = chips.filter(c => c.classList.contains('on')).map(c => {
+      if (c.dataset.v === 'Others' && other.value.trim()) return other.value.trim();
+      return c.dataset.v;
+    });
+    return '💖 ' + picks.join(' • ');
+  }
+
+  // pick-up question
+  const pickYes = $('pickYes'), pickNo = $('pickNo'), pickLoc = $('pickLoc');
+  pickYes.addEventListener('click', () => {
+    pickYes.classList.add('on'); pickNo.classList.remove('on');
+    pickLoc.hidden = false; pickLoc.focus();
+  });
+  pickNo.addEventListener('click', () => {
+    pickNo.classList.add('on'); pickYes.classList.remove('on');
+    pickLoc.hidden = true;
+  });
+
+  // pages
+  let step = 1;
+  const panels = [...document.querySelectorAll('[data-step]')];
+  const titles = {
+    1: ['Yay Tina!! 🎉', 'Pre-Christmas Gala hehe ✨'],
+    2: ['Now the fun part 🎀', 'Pick what you feel like 🌷'],
+    3: ['Last one! ✨', 'Almost done 💖']
+  };
+  function showStep(n) {
+    step = n;
+    panels.forEach(p => p.hidden = Number(p.dataset.step) !== n);
+    [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === n - 1));
+    $('stepTitle').textContent = titles[n][0];
+    $('stepLead').textContent = titles[n][1];
+    $('back').hidden = n === 1;
+    $('confirm').textContent = n < 3 ? 'Next 💕' : 'Confirm 💌';
+    err.hidden = true;
+  }
+  $('back').addEventListener('click', () => showStep(step - 1));
+  showStep(1);
+
+  let summary = '';
+  $('confirm').addEventListener('click', () => {
+    if (step < 3) {
+      if (step === 1 && !dateEl.value) {
+        err.textContent = 'Pick a date first 🥺'; err.hidden = false; dateEl.focus(); return;
+      }
+      showStep(step + 1);
+      return;
+    }
+    if (!dateEl.value) {
+      err.textContent = 'Pick a date first 🥺'; err.hidden = false; dateEl.focus(); return;
+    }
+    if (!pickYes.classList.contains('on') && !pickNo.classList.contains('on')) {
+      err.textContent = 'Do you want a pick-up? 🚗'; err.hidden = false; return;
+    }
+    if (pickYes.classList.contains('on') && !pickLoc.value.trim()) {
+      err.textContent = 'Where should I pick you up? 📍'; err.hidden = false; pickLoc.focus(); return;
+    }
+    err.hidden = true;
+
+    const [y, m, d] = dateEl.value.split('-').map(Number);
+    const dateStr = new Date(y, m - 1, d).toLocaleDateString('en-US',
+      { weekday: 'long', month: 'long', day: 'numeric' });
+    let timeStr = 'Time: your call 🌸';
+    if (timeEl.value) {
+      const [hh, mm] = timeEl.value.split(':').map(Number);
+      timeStr = new Date(2000, 0, 1, hh, mm).toLocaleTimeString('en-US',
+        { hour: 'numeric', minute: '2-digit' });
+    }
+    const plan = planText();
+
+    $('seeDate').textContent = dateStr;
+    $('seeTime').textContent = timeStr;
+    const pickText = pickYes.classList.contains('on')
+      ? `🚗 Pick-up at: ${pickLoc.value.trim()}`
+      : "🚶‍♀️ No pick-up, I'll meet you there";
+    $('seePlan').textContent = plan;
+    $('seePick').textContent = pickText;
+    summary = `Tina says yes! 💖 Pre-Christmas Gala 🎄\nSee you on ${dateStr}, ${timeStr}\n${plan}\n${pickText}`;
+
+    $('formView').hidden = true;
+    $('doneView').hidden = false;
+    win.scrollTop = 0;
+
+    // auto-send her answers by email
+    const sent = $('sent');
+    sent.hidden = true;
+    fetch('https://formsubmit.co/ajax/deleonlancewinalexandrei@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'Tina answered YES 💖 Pre-Christmas Gala',
+        _template: 'table',
+        _captcha: 'false',
+        Name: 'Tina',
+        Date: dateStr,
+        Time: timeStr,
+        Plan: plan,
+        'Pick-up': pickText
+      })
+    }).then(r => r.ok ? r.json() : Promise.reject())
+      .then(res => {
+        console.log('FormSubmit response:', res);
+        if (res && String(res.success) === 'true') sent.hidden = false;
+      })
+      .catch(err => console.warn('Email send failed:', err));
+  });
+
+  $('edit').addEventListener('click', () => {
+    $('doneView').hidden = true;
+    $('formView').hidden = false;
+    showStep(1);
+    $('copied').hidden = true;
+  });
+
+  $('share').addEventListener('click', async () => {
+    try {
+      if (navigator.share) { await navigator.share({ text: summary }); return; }
+    } catch (e) { return; }
+    try { await navigator.clipboard.writeText(summary); } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = summary; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+    }
+    $('copied').hidden = false;
+  });
+</script>
+</body>
+</html>
