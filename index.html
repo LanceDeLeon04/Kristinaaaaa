@@ -486,12 +486,24 @@
         Plan: plan,
         'Pick-up': pickText
       })
-    }).then(r => r.ok ? r.json() : Promise.reject())
+    }).then(r => r.json().catch(() => ({ success: 'false', message: 'HTTP ' + r.status })))
       .then(res => {
         console.log('FormSubmit response:', res);
-        if (res && String(res.success) === 'true') sent.hidden = false;
+        const ok = res && String(res.success) === 'true';
+        if (ok) sent.hidden = false;
+        // add ?debug to the page address to see what the email service replied
+        if (location.search.includes('debug')) {
+          sent.textContent = (ok ? 'OK: ' : 'NOT SENT: ') + (res && res.message ? res.message : JSON.stringify(res));
+          sent.hidden = false;
+        }
       })
-      .catch(err => console.warn('Email send failed:', err));
+      .catch(e => {
+        console.warn('Email send failed:', e);
+        if (location.search.includes('debug')) {
+          sent.textContent = 'NOT SENT (network/blocked): ' + e;
+          sent.hidden = false;
+        }
+      });
   });
 
   $('edit').addEventListener('click', () => {
