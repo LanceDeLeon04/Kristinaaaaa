@@ -473,23 +473,23 @@
     // auto-send her answers by email
     const sent = $('sent');
     sent.hidden = true;
-    fetch('https://formsubmit.co/ajax/deleonlancewinalexandrei@gmail.com', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-        _subject: 'Tina answered YES 💖 Pre-Christmas Gala',
-        _template: 'table',
-        _captcha: 'false',
+        access_key: 'c84c85b7-caae-4fec-9a91-65785cc5ce56',
+        subject: 'Tina answered YES 💖 Pre-Christmas Gala',
+        from_name: 'Tina (Gala page)',
         Name: 'Tina',
         Date: dateStr,
         Time: timeStr,
         Plan: plan,
         'Pick-up': pickText
       })
-    }).then(r => r.json().catch(() => ({ success: 'false', message: 'HTTP ' + r.status })))
+    }).then(r => r.json().catch(() => ({ success: false, message: 'HTTP ' + r.status })))
       .then(res => {
-        console.log('FormSubmit response:', res);
-        const ok = res && String(res.success) === 'true';
+        console.log('Web3Forms response:', res);
+        const ok = res && res.success === true;
         if (ok) sent.hidden = false;
         // add ?debug to the page address to see what the email service replied
         if (location.search.includes('debug')) {
@@ -498,40 +498,9 @@
         }
       })
       .catch(e => {
-        console.warn('fetch blocked, using form fallback:', e);
-        // fallback: normal form POST into a hidden frame (not affected by CORS / fetch blockers)
-        const fields = {
-          _subject: 'Tina answered YES 💖 Pre-Christmas Gala',
-          _template: 'table',
-          _captcha: 'false',
-          Name: 'Tina',
-          Date: dateStr,
-          Time: timeStr,
-          Plan: plan,
-          'Pick-up': pickText
-        };
-        let frame = document.getElementById('mailFrame');
-        if (!frame) {
-          frame = document.createElement('iframe');
-          frame.name = frame.id = 'mailFrame';
-          frame.style.display = 'none';
-          document.body.appendChild(frame);
-        }
-        const form = document.createElement('form');
-        form.method = 'POST';
-        form.action = 'https://formsubmit.co/deleonlancewinalexandrei@gmail.com';
-        form.target = 'mailFrame';
-        form.style.display = 'none';
-        Object.entries(fields).forEach(([k, v]) => {
-          const i = document.createElement('input');
-          i.type = 'hidden'; i.name = k; i.value = v;
-          form.appendChild(i);
-        });
-        document.body.appendChild(form);
-        form.submit();
-        setTimeout(() => form.remove(), 2000);
+        console.warn('Email send failed:', e);
         if (location.search.includes('debug')) {
-          sent.textContent = 'fetch failed (' + e + ') - sent with the form fallback, check your Gmail';
+          sent.textContent = 'NOT SENT (network/blocked): ' + e;
           sent.hidden = false;
         }
       });
