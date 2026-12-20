@@ -373,9 +373,9 @@
   const t = new Date();
   dateEl.min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
 
-  // blocked dates (month-day, any year): December 28 and 29
-  const BLOCKED = ['12-28', '12-29'];
-  const BLOCKED_MSG = "Sorry, I'm not free on Dec 28 & 29 🥺 Pick another day!";
+  // blocked dates (month-day, any year): December 27, 28 and 29
+  const BLOCKED = ['12-27', '12-28', '12-29'];
+  const BLOCKED_MSG = "Sorry, I'm not free on Dec 27, 28 & 29 🥺 Pick another day!";
   const isBlocked = v => !!v && BLOCKED.includes(v.slice(5));
   dateEl.addEventListener('change', () => {
     if (isBlocked(dateEl.value)) {
