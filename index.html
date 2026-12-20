@@ -373,6 +373,20 @@
   const t = new Date();
   dateEl.min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
 
+  // blocked dates (month-day, any year): December 28 and 29
+  const BLOCKED = ['12-28', '12-29'];
+  const BLOCKED_MSG = "Sorry, I'm not free on Dec 28 & 29 🥺 Pick another day!";
+  const isBlocked = v => !!v && BLOCKED.includes(v.slice(5));
+  dateEl.addEventListener('change', () => {
+    if (isBlocked(dateEl.value)) {
+      dateEl.value = '';
+      err.textContent = BLOCKED_MSG;
+      err.hidden = false;
+    } else if (err.textContent === BLOCKED_MSG) {
+      err.hidden = true;
+    }
+  });
+
   mayor.addEventListener('click', () => {
     mayor.classList.add('on');
     chips.forEach(c => c.classList.remove('on'));
@@ -432,11 +446,18 @@
       if (step === 1 && !dateEl.value) {
         err.textContent = 'Pick a date first 🥺'; err.hidden = false; dateEl.focus(); return;
       }
+      if (step === 1 && isBlocked(dateEl.value)) {
+        dateEl.value = ''; err.textContent = BLOCKED_MSG; err.hidden = false; dateEl.focus(); return;
+      }
       showStep(step + 1);
       return;
     }
     if (!dateEl.value) {
       err.textContent = 'Pick a date first 🥺'; err.hidden = false; dateEl.focus(); return;
+    }
+    if (isBlocked(dateEl.value)) {
+      dateEl.value = ''; showStep(1);
+      err.textContent = BLOCKED_MSG; err.hidden = false; return;
     }
     if (!pickYes.classList.contains('on') && !pickNo.classList.contains('on')) {
       err.textContent = 'Do you want a pick-up? 🚗'; err.hidden = false; return;
