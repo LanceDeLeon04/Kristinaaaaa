@@ -355,6 +355,7 @@ $('share').addEventListener('click', async () => {
       <div class="art">🎄</div>
       <h2>Merry Christmas, Tina!</h2>
       <p>Thank you for the gift of friendship this 2026! 🎁</p>
+      <p class="volume">🔊 Turn your volume up and tap Next 🎶</p>
     </section>
     <section class="slide" hidden>
       <div class="art">🕯️</div>
@@ -430,6 +431,32 @@ $('share').addEventListener('click', async () => {
     start();
   };
   start();
+})();
+</script>
+<style>
+  .slide .volume { display:inline-block; font-size:14px; padding:8px 16px; border:2px dashed #d9a441; border-radius:99px; background:#fff3d6; }
+  #intro .note { margin-bottom:auto; margin-top:auto; padding-top:44px; }
+  .deco { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+  .bauble { position:absolute; top:0; width:2px; height:var(--len); background:#d9a441; transform-origin:top; animation:swing 3.5s ease-in-out infinite alternate; }
+  .bauble::after { content:''; position:absolute; top:100%; left:-17px; width:36px; height:36px; border-radius:50%; background:radial-gradient(circle at 32% 28%,#fff 0 8%,var(--c) 30%); box-shadow:0 0 14px rgba(255,226,154,.45); }
+  @keyframes swing { from { transform:rotate(-4deg); } to { transform:rotate(4deg); } }
+  .holly { position:absolute; top:-22px; left:50%; transform:translateX(-50%); font-size:34px; white-space:nowrap; }
+  .lights { display:flex; justify-content:space-between; margin-bottom:8px; }
+  .lights i { width:9px; height:13px; border-radius:50%; background:#b3202e; animation:twinkle 1.4s infinite alternate; }
+  .lights i:nth-child(3n+2) { background:#d9a441; animation-delay:.4s; }
+  .lights i:nth-child(3n) { background:#1f7a4d; animation-delay:.8s; }
+  @keyframes twinkle { to { opacity:.3; } }
+  .scene { position:absolute; left:0; right:0; bottom:0; padding:18px 0 4px; font-size:32px; text-align:center; white-space:nowrap; background:linear-gradient(transparent,rgba(255,255,255,.35)); }
+  #intro { padding-top:90px; padding-bottom:80px; }
+  @media (prefers-reduced-motion:reduce) { .bauble, .lights i { animation:none; } }
+</style>
+<script>
+(() => {
+  const intro = document.getElementById('intro'), note = intro.querySelector('.note');
+  const balls = [[6,46,'#b3202e'],[20,20,'#d9a441'],[80,24,'#b3202e'],[93,52,'#d9a441']]
+    .map(([x,len,c]) => `<div class="bauble" style="left:${x}%;--len:${len}px;--c:${c}"></div>`).join('');
+  intro.insertAdjacentHTML('afterbegin', `<div class="deco" aria-hidden="true">${balls}<div class="scene">🎄⛄🎁🦌🎄🎁🎅🎄</div></div>`);
+  note.insertAdjacentHTML('afterbegin', `<div class="holly" aria-hidden="true">🎀🔔🎀</div><div class="lights" aria-hidden="true">${'<i></i>'.repeat(11)}</div>`);
 })();
 </script>
 </body>
