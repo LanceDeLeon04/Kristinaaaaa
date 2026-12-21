@@ -408,7 +408,7 @@ $('share').addEventListener('click', async () => {
 </script>
 <!-- ===== END CHRISTMAS SLIDES ===== -->
 <audio id="music" src="xmasmusic.mp3" autoplay loop preload="auto"></audio>
-<button type="button" id="mute" aria-label="Mute music" style="position:fixed;right:10px;top:50%;z-index:300;width:46px;height:46px;border-radius:50%;background:#fffaf0;border:3px solid #b3202e;font-size:20px">🔊</button>
+<button type="button" id="mute" aria-label="Mute music" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:500;width:46px;height:46px;border-radius:50%;background:#fffaf0;border:3px solid #b3202e;font-size:20px">🔊</button>
 <script>
 (() => {
   const music = document.getElementById('music'), btn = document.getElementById('mute');
