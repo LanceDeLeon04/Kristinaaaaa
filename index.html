@@ -197,6 +197,93 @@
   .ticket .plan { margin-top: 14px; padding-top: 14px; border-top: 2px dotted var(--pink); font-weight: 700; font-size: 17px; }
 </style>
 </head>
+  <!-- ===== CHRISTMAS SLIDES: paste this whole block right above </body> ===== -->
+<style>
+  :root { --pink:#d9a441; --hot:#b3202e; --blush:#fdeaea; --lilac:#d5ead9; --cream:#fffaf0; --text:#1f5138; }
+  body { background:linear-gradient(160deg,#fffaf0,#e3f0e4); }
+  #win { background:linear-gradient(160deg,#fdeaea,#d5ead9); }
+  #yes, .confirm { background:#b3202e; box-shadow:0 6px 0 #75101b; }
+  #yes:active, .confirm:active { box-shadow:0 2px 0 #75101b; }
+  .mayor.on { background:#fff3d6; }
+  .err { color:#b3202e; }
+
+  #intro { position:fixed; inset:0; z-index:80; overflow-y:auto; display:flex; flex-direction:column; align-items:center;
+    padding:24px 16px; text-align:center; background:radial-gradient(circle at 50% 0,#1f6145,#0c2e22 75%); }
+  #intro[hidden], .slide[hidden] { display:none; }
+  .snow { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+  .snow span { position:absolute; top:-30px; color:#fff; opacity:.7; animation:fall linear infinite; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(180deg); } }
+  .note { position:relative; margin:auto 0; width:min(100%,440px); background:#fffaf0; border:4px solid #d9a441;
+    outline:8px solid #b3202e; border-radius:24px; padding:32px 24px; }
+  .slide .art { font-size:64px; }
+  .slide h2 { font-family:'Pacifico',cursive; font-weight:400; font-size:clamp(30px,8vw,40px); line-height:1.35; color:#b3202e; margin:8px 0 12px; }
+  .slide p { font-size:18px; font-weight:700; line-height:1.6; margin-bottom:20px; }
+  @media (prefers-reduced-motion:reduce) { .snow { display:none; } }
+</style>
+
+<div id="intro">
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="note">
+    <!-- EDIT YOUR MESSAGES HERE -->
+    <section class="slide">
+      <div class="art">🎄</div>
+      <h2>Merry Christmas, Tina!</h2>
+      <p>Thank you for the gift of friendship this 2026! 🎁</p>
+    </section>
+    <section class="slide" hidden>
+      <div class="art">🕯️</div>
+      <h2>I’m grateful for you</h2>
+      <p>Thank you for the kwentos, the laughs, and for just being there. This year was brighter with you in it ✨</p>
+    </section>
+    <section class="slide" hidden>
+      <div class="art">⭐</div>
+      <h2>My Christmas wish</h2>
+      <p>I hope you get to rest, eat lots of good food, and feel as loved as you deserve. Now, I have a little question for you…</p>
+    </section>
+    <div class="dots" id="introDots"><i class="on"></i><i></i><i></i></div>
+    <div class="row">
+      <button type="button" class="ghost" id="introBack" hidden>Back</button>
+      <button type="button" class="confirm" id="introNext">Next 🎁</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  const slides = [...document.querySelectorAll('.slide')], card = document.querySelector('.card');
+  let at = 0;
+  card.inert = true;
+
+  function show(n) {
+    at = n;
+    slides.forEach((s, i) => s.hidden = i !== n);
+    [...el('introDots').children].forEach((d, i) => d.classList.toggle('on', i === n));
+    el('introBack').hidden = n === 0;
+    el('introNext').textContent = n === slides.length - 1 ? 'Open my question 💌' : 'Next 🎁';
+    el('intro').scrollTop = 0;
+  }
+  el('introBack').onclick = () => show(at - 1);
+  el('introNext').onclick = () => {
+    if (at < slides.length - 1) return show(at + 1);
+    el('intro').hidden = true;
+    card.inert = false;
+  };
+
+  for (let i = 0; i < 30; i++) {
+    const s = document.createElement('span');
+    s.textContent = '❄';
+    s.style.cssText = `left:${Math.random()*100}vw;font-size:${10+Math.random()*18}px;animation-duration:${7+Math.random()*8}s;animation-delay:${-Math.random()*15}s`;
+    el('snow').appendChild(s);
+  }
+
+  // Christmas decorations on the question page
+  const xmas = ['🎄','🎁','❄️','✨','⭐','🔔','🍬','❤️'];
+  document.querySelectorAll('#float span').forEach((s, i) => s.textContent = xmas[i % xmas.length]);
+  document.querySelector('.bow').textContent = '🎄';
+})();
+</script>
+<!-- ===== END CHRISTMAS SLIDES ===== -->
 <body>
 
 <div class="float" id="float"></div>
