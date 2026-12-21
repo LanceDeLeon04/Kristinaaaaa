@@ -352,18 +352,14 @@ $('share').addEventListener('click', async () => {
   <div class="note">
     <!-- EDIT YOUR MESSAGES HERE -->
     <section class="slide">
-      <div class="art">🎄</div>
       <h2>Merry Christmas, Tina!</h2>
       <p>Thank you for the gift of friendship this 2026! 🎁</p>
-      <p class="volume">🔊 Turn your volume up and tap Next 🎶</p>
     </section>
     <section class="slide" hidden>
-      <div class="art">🕯️</div>
       <h2>I’m grateful for you</h2>
       <p>Thank you for the kwentos, the laughs, and for just being there. This year was brighter with you in it ✨</p>
     </section>
     <section class="slide" hidden>
-      <div class="art">⭐</div>
       <h2>My Christmas wish</h2>
       <p>I hope you get to rest, eat lots of good food, and feel as loved as you deserve. Now, I have a little question for you…</p>
     </section>
@@ -455,8 +451,37 @@ $('share').addEventListener('click', async () => {
   const intro = document.getElementById('intro'), note = intro.querySelector('.note');
   const balls = [[6,46,'#b3202e'],[20,20,'#d9a441'],[80,24,'#b3202e'],[93,52,'#d9a441']]
     .map(([x,len,c]) => `<div class="bauble" style="left:${x}%;--len:${len}px;--c:${c}"></div>`).join('');
-  intro.insertAdjacentHTML('afterbegin', `<div class="deco" aria-hidden="true">${balls}<div class="scene">🎄⛄🎁🦌🎄🎁🎅🎄</div></div>`);
-  note.insertAdjacentHTML('afterbegin', `<div class="holly" aria-hidden="true">🎀🔔🎀</div><div class="lights" aria-hidden="true">${'<i></i>'.repeat(11)}</div>`);
+  intro.insertAdjacentHTML('afterbegin', `<div class="deco" aria-hidden="true">${balls}</div>`);
+  note.insertAdjacentHTML('afterbegin', `<div class="lights" aria-hidden="true">${'<i></i>'.repeat(11)}</div>`);
+})();
+</script>
+<div id="popup" role="dialog" aria-modal="true" aria-labelledby="popText">
+  <div class="note">
+    <p id="popText">🔊 Turn your volume up and tap Next 🎶</p>
+    <button type="button" class="confirm" id="popNext">Next</button>
+  </div>
+</div>
+<style>
+  #intro { background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 14px,transparent 14px 36px),
+    radial-gradient(rgba(255,226,154,.22) 2px,transparent 3px) 0 0/46px 46px,
+    radial-gradient(circle at 50% 0,#1f6145,#0c2e22 75%); }
+  #popup { position:fixed; inset:0; z-index:400; display:flex; align-items:center; justify-content:center; padding:24px; text-align:center;
+    background:rgba(12,46,34,.35); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+  #popup[hidden] { display:none; }
+  #popup .note { margin:0; width:min(100%,360px); }
+  #popup p { font-size:19px; font-weight:700; line-height:1.6; margin-bottom:20px; color:#1f5138; }
+</style>
+<script>
+(() => {
+  const popup = document.getElementById('popup'), intro = document.getElementById('intro'), next = document.getElementById('popNext');
+  intro.inert = true;
+  next.focus();
+  next.addEventListener('click', () => {
+    popup.hidden = true;
+    intro.inert = false;
+    document.getElementById('music').play().catch(() => {});
+  });
 })();
 </script>
 </body>
