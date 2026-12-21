@@ -73,14 +73,14 @@ button{font-family:inherit;font-weight:700;border:none;cursor:pointer;border-rad
 <div class="card">
   <div class="bow">🎀</div>
   <h1>Tinaaaaa, wanna hang out after your hibernation period?</h1>
-  <p class="sub">Santa says it’s time to wake up 🐻🎄✨</p>
+  <p class="sub">you've earned a break 🌸📚✨</p>
   <div class="buttons"><button id="yes">Yes 💖</button><button id="no">No 💔</button></div>
 </div>
 <div id="win">
   <div class="sheet" id="formView">
     <div class="tree">🎄</div>
     <h2 id="stepTitle">Yay Tina!! 🎉</h2>
-    <p class="lead" id="stepLead">Christmas Gala hehe ✨</p>
+    <p class="lead" id="stepLead">Pre-Christmas Gala hehe ✨</p>
     <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
     <div class="panel" data-step="1">
       <label class="lbl" for="date">📅 Which day?</label>
@@ -106,12 +106,12 @@ button{font-family:inherit;font-weight:700;border:none;cursor:pointer;border-rad
     <p class="err" id="err" hidden>Pick a date first 🥺</p>
     <div class="row">
       <button type="button" class="ghost" id="back" hidden>← Back</button>
-      <button type="button" class="confirm" id="confirm">Next 🎁</button>
+      <button type="button" class="confirm" id="confirm">Next 💕</button>
     </div>
   </div>
   <div class="sheet" id="doneView" hidden>
-    <div class="tree">🎁</div>
-    <h2>It’s a Christmas date!</h2>
+    <div class="tree">💕</div>
+    <h2>Yay, it's a plan!</h2>
     <div class="ticket">
       <div class="see">See you on</div>
       <div class="when" id="seeDate">—</div>
@@ -119,12 +119,12 @@ button{font-family:inherit;font-weight:700;border:none;cursor:pointer;border-rad
       <div class="plan" id="seePlan">—</div>
       <div class="plan pick" id="seePick">—</div>
     </div>
-    <p class="lead">You may screenshot this! ❄️</p>
+    <p class="lead">You may screenshot this! 🌸</p>
     <div class="row">
       <button type="button" class="confirm" id="share">Send to me 📩</button>
       <button type="button" class="ghost" id="edit">Edit ✏️</button>
     </div>
-    <p class="ok" id="sent" hidden>Sent to me too! 🎅</p>
+    <p class="ok" id="sent" hidden>Sent to me too! 💌</p>
     <p class="ok" id="copied" hidden>Copied! Paste it in our chat 💖</p>
   </div>
 </div>
@@ -230,9 +230,9 @@ pickNo.addEventListener('click', () => {
 let step = 1;
 const panels = [...document.querySelectorAll('[data-step]')];
 const titles = {
-  1: ['Yay, ho ho perfect! 🎄', 'Pick a date when you feel comfy going out ✨'],
-  2: ['Your wish list 🎁', 'What should Santa plan? ✨'],
-  3: ['Last one! 🛷', 'Does your sleigh need a driver? 🔔']
+  1: ['Yay, perfecttt!! 🎉', 'Pick a date when you feel comfy going out ✨'],
+  2: ['Now the fun part 🎀', 'Pick what you feel like 🌷'],
+  3: ['Last one! ✨', 'Almost done 💖']
 };
 function showStep(n) {
   step = n;
@@ -241,7 +241,7 @@ function showStep(n) {
   $('stepTitle').textContent = titles[n][0];
   $('stepLead').textContent = titles[n][1];
   $('back').hidden = n === 1;
-  $('confirm').textContent = n < 3 ? 'Next 🎁' : 'Send to Santa 🎅';
+  $('confirm').textContent = n < 3 ? 'Next 💕' : 'Confirm 💌';
   err.hidden = true;
 }
 $('back').addEventListener('click', () => showStep(step - 1));
@@ -272,7 +272,7 @@ $('confirm').addEventListener('click', () => {
   $('seeTime').textContent = timeStr;
   $('seePlan').textContent = plan;
   $('seePick').textContent = pickText;
-  summary = `Tina says yes! 💖 Christmas Gala 🎄\nSee you on ${dateStr}, ${timeStr}\n${plan}\n${pickText}`;
+  summary = `Tina says yes! 💖 Pre-Christmas Gala 🎄\nSee you on ${dateStr}, ${timeStr}\n${plan}\n${pickText}`;
   $('formView').hidden = true;
   $('doneView').hidden = false;
   win.scrollTop = 0;
@@ -286,7 +286,7 @@ $('confirm').addEventListener('click', () => {
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({
       access_key: 'c84c85b7-caae-4fec-9a91-65785cc5ce56',
-      subject: 'Tina answered YES 💖 Christmas Gala',
+      subject: 'Tina answered YES 💖 Pre-Christmas Gala',
       from_name: 'Kristinaaaaa RSVP',
       Name: 'Tina', Date: dateStr, Time: timeStr, Plan: plan, 'Pick-up': pickText
     })
@@ -321,14 +321,14 @@ $('share').addEventListener('click', async () => {
 </script>
 <!-- ===== CHRISTMAS SLIDES: paste this whole block right above </body> ===== -->
 <style>
-  #intro { --pink:#d9a441; --hot:#b3202e; --text:#1f5138; color:var(--text); }
-  body { background:radial-gradient(circle at 15% 20%,#ffd1e6 0,transparent 45%),radial-gradient(circle at 85% 80%,#e9d5ff 0,transparent 45%),linear-gradient(160deg,#fff7fb,#ffe3ee); }
-  #win { background:linear-gradient(160deg,#ffd1e6,#e9d5ff); }
-  #yes, .confirm { background:linear-gradient(135deg,#ff5c9e,#ff8fb8); box-shadow:0 6px 0 #d63a7f,0 10px 20px rgba(255,92,158,.4); }
-  #intro .confirm { background:#b3202e; box-shadow:0 6px 0 #75101b; }
-  .mayor.on { background:#ffe3ee; }
-  .err { color:#d63a7f; }
-  .card { box-shadow:0 12px 40px rgba(255,92,158,.25); }
+  :root { --pink:#d9a441; --hot:#b3202e; --blush:#fdeaea; --lilac:#d5ead9; --cream:#fffaf0; --text:#1f5138; }
+  body { background:linear-gradient(160deg,#fffaf0,#fff 55%,#e3f0e4); }
+  #win { background:linear-gradient(160deg,#fffaf0,#fff 55%,#e3f0e4); }
+  #yes, .confirm { background:#b3202e; box-shadow:0 6px 0 #75101b; }
+  #yes:active, .confirm:active { box-shadow:0 2px 0 #75101b; }
+  .mayor.on { background:#fff3d6; }
+  .err { color:#b3202e; }
+  .card { box-shadow:0 12px 40px rgba(31,81,56,.18); }
   .card::before, .card::after { position:absolute; top:-16px; font-size:30px; }
   .card::before { content:'🎄'; left:12px; }
   .card::after { content:'🎁'; right:12px; }
