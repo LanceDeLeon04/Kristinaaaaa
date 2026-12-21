@@ -71,16 +71,16 @@ button{font-family:inherit;font-weight:700;border:none;cursor:pointer;border-rad
 <body>
 <div class="float" id="float"></div>
 <div class="card">
-  <div class="bow">🎀</div>
-  <h1>Tinaaaaa, wanna hang out after midterms?</h1>
-  <p class="sub">you've earned a break 🌸📚✨</p>
-  <div class="buttons"><button id="yes">Yes 💖</button><button id="no">No 💔</button></div>
+  <div class="bow">🎅</div>
+  <h1>Tinaaaaa, wanna hang out after your hibernation period?</h1>
+  <p class="sub">Santa says it’s time to wake up 🐻🎄✨</p>
+  <div class="buttons"><button id="yes">Yes 🎄</button><button id="no">No ❄️</button></div>
 </div>
 <div id="win">
   <div class="sheet" id="formView">
     <div class="tree">🎄</div>
     <h2 id="stepTitle">Yay Tina!! 🎉</h2>
-    <p class="lead" id="stepLead">Pre-Christmas Gala hehe ✨</p>
+    <p class="lead" id="stepLead">Christmas Gala hehe ✨</p>
     <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
     <div class="panel" data-step="1">
       <label class="lbl" for="date">📅 Which day?</label>
@@ -106,12 +106,12 @@ button{font-family:inherit;font-weight:700;border:none;cursor:pointer;border-rad
     <p class="err" id="err" hidden>Pick a date first 🥺</p>
     <div class="row">
       <button type="button" class="ghost" id="back" hidden>← Back</button>
-      <button type="button" class="confirm" id="confirm">Next 💕</button>
+      <button type="button" class="confirm" id="confirm">Next 🎁</button>
     </div>
   </div>
   <div class="sheet" id="doneView" hidden>
-    <div class="tree">💕</div>
-    <h2>Yay, it's a plan!</h2>
+    <div class="tree">🎁</div>
+    <h2>It’s a Christmas date!</h2>
     <div class="ticket">
       <div class="see">See you on</div>
       <div class="when" id="seeDate">—</div>
@@ -119,12 +119,12 @@ button{font-family:inherit;font-weight:700;border:none;cursor:pointer;border-rad
       <div class="plan" id="seePlan">—</div>
       <div class="plan pick" id="seePick">—</div>
     </div>
-    <p class="lead">You may screenshot this! 🌸</p>
+    <p class="lead">You may screenshot this! ❄️</p>
     <div class="row">
       <button type="button" class="confirm" id="share">Send to me 📩</button>
       <button type="button" class="ghost" id="edit">Edit ✏️</button>
     </div>
-    <p class="ok" id="sent" hidden>Sent to me too! 💌</p>
+    <p class="ok" id="sent" hidden>Sent to me too! 🎅</p>
     <p class="ok" id="copied" hidden>Copied! Paste it in our chat 💖</p>
   </div>
 </div>
@@ -147,7 +147,7 @@ for (let i = 0; i < 28; i++) {
 }
 
 const yes = $('yes'), no = $('no'), win = $('win');
-const noLines = ['No 🙈','Oops 🫣','Missed the button 💨','Hehe 🌸','Try again ✨','So close 😆','Nope 🎀','Whoops 🦋'];
+const noLines = ['No 🙈','Oops 🫣','Missed the button 💨','Hehe ☃️','Try again ✨','So close 😆','Nope 🎁','Whoops 🦌'];
 let dodges = 0;
 const MAX = 8;
 
@@ -160,7 +160,7 @@ function dodge(e) {
     yes.classList.add('full');
     yes.style.fontSize = '';
     yes.style.padding = '';
-    yes.textContent = 'YES 💖';
+    yes.textContent = 'YES 🎄';
     no.style.display = 'none';
     return;
   }
@@ -230,9 +230,9 @@ pickNo.addEventListener('click', () => {
 let step = 1;
 const panels = [...document.querySelectorAll('[data-step]')];
 const titles = {
-  1: ['Yay, perfecttt!! 🎉', 'Pick a date when you feel comfy going out ✨'],
-  2: ['Now the fun part 🎀', 'Pick what you feel like 🌷'],
-  3: ['Last one! ✨', 'Almost done 💖']
+  1: ['Yay, ho ho perfect! 🎄', 'Pick a date when you feel comfy going out ✨'],
+  2: ['Your wish list 🎁', 'What should Santa plan? ✨'],
+  3: ['Last one! 🛷', 'Does your sleigh need a driver? 🔔']
 };
 function showStep(n) {
   step = n;
@@ -241,7 +241,7 @@ function showStep(n) {
   $('stepTitle').textContent = titles[n][0];
   $('stepLead').textContent = titles[n][1];
   $('back').hidden = n === 1;
-  $('confirm').textContent = n < 3 ? 'Next 💕' : 'Confirm 💌';
+  $('confirm').textContent = n < 3 ? 'Next 🎁' : 'Send to Santa 🎅';
   err.hidden = true;
 }
 $('back').addEventListener('click', () => showStep(step - 1));
@@ -272,7 +272,7 @@ $('confirm').addEventListener('click', () => {
   $('seeTime').textContent = timeStr;
   $('seePlan').textContent = plan;
   $('seePick').textContent = pickText;
-  summary = `Tina says yes! 💖 Pre-Christmas Gala 🎄\nSee you on ${dateStr}, ${timeStr}\n${plan}\n${pickText}`;
+  summary = `Tina says yes! 💖 Christmas Gala 🎄\nSee you on ${dateStr}, ${timeStr}\n${plan}\n${pickText}`;
   $('formView').hidden = true;
   $('doneView').hidden = false;
   win.scrollTop = 0;
@@ -286,7 +286,7 @@ $('confirm').addEventListener('click', () => {
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({
       access_key: 'c84c85b7-caae-4fec-9a91-65785cc5ce56',
-      subject: 'Tina answered YES 💖 Pre-Christmas Gala',
+      subject: 'Tina answered YES 🎄 Christmas Gala',
       from_name: 'Kristinaaaaa RSVP',
       Name: 'Tina', Date: dateStr, Time: timeStr, Plan: plan, 'Pick-up': pickText
     })
@@ -319,7 +319,41 @@ $('share').addEventListener('click', async () => {
   $('copied').hidden = false;
 });
 </script>
-<!-- ===== CHRISTMAS SLIDES: paste this whole block right above </body> ===== -->
+<!-- ===== CHRISTMAS SLIDES: paste this whole block right above <style>
+  body, #win, #intro { background: radial-gradient(circle at 50% 0,#21664a,#0b2a20 75%); }
+  .card, .panel, .ticket, .note { border:7px solid transparent; outline:none;
+    background: linear-gradient(#fffaf0,#fffaf0) padding-box,
+      repeating-linear-gradient(45deg,#b3202e 0 12px,#fff 12px 24px) border-box;
+    box-shadow:0 0 0 3px #d9a441, 0 14px 32px rgba(0,0,0,.35); }
+  #win h2 { color:#ffe29a; text-shadow:3px 3px 0 #8f1622; }
+  #win .lead, #win .ok, #win .err { color:#fffaf0; }
+  .garland { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; justify-content:space-around;
+    border-top:3px solid #3f8f5f; pointer-events:none; }
+  .garland i { width:11px; height:17px; border-radius:50%; background:#ff4d4d; color:#ff4d4d; animation:glow 1.6s ease-in-out infinite; }
+  .garland i:nth-child(4n+2) { background:#ffd34d; color:#ffd34d; animation-delay:.4s; }
+  .garland i:nth-child(4n+3) { background:#5ee08a; color:#5ee08a; animation-delay:.8s; }
+  .garland i:nth-child(4n) { background:#63b3ff; color:#63b3ff; animation-delay:1.2s; }
+  @keyframes glow { 50% { box-shadow:0 0 12px 5px currentColor; } }
+  .hill { position:fixed; left:0; right:0; bottom:0; text-align:center; font-size:30px; white-space:nowrap; overflow:hidden; pointer-events:none; z-index:1; }
+  #float { display:none; }
+  #intro .snow { display:none; }
+  #sky { z-index:200; }
+  #win, #intro { padding-bottom:48px; }
+  @media (prefers-reduced-motion:reduce) { .garland i { animation:none; } }
+</style>
+<div class="garland" aria-hidden="true"></div>
+<div class="hill" aria-hidden="true">🎄⛄🎁🦌🎄🛷🎅🎄🎁⛄🎄</div>
+<div class="snow" id="sky" aria-hidden="true"></div>
+<script>
+  document.querySelector('.garland').innerHTML = '<i></i>'.repeat(16);
+  for (let i = 0; i < 34; i++) {
+    const s = document.createElement('span');
+    s.textContent = i % 7 ? '❄' : '✨';
+    s.style.cssText = `left:${Math.random()*100}vw;font-size:${9+Math.random()*16}px;animation-duration:${8+Math.random()*9}s;animation-delay:${-Math.random()*16}s`;
+    document.getElementById('sky').appendChild(s);
+  }
+</script>
+</body> ===== -->
 <style>
   :root { --pink:#d9a441; --hot:#b3202e; --blush:#fdeaea; --lilac:#d5ead9; --cream:#fffaf0; --text:#1f5138; }
   body { background:linear-gradient(160deg,#fffaf0,#e3f0e4); }
@@ -406,5 +440,39 @@ $('share').addEventListener('click', async () => {
 })();
 </script>
 <!-- ===== END CHRISTMAS SLIDES ===== -->
+<style>
+  body, #win, #intro { background: radial-gradient(circle at 50% 0,#21664a,#0b2a20 75%); }
+  .card, .panel, .ticket, .note { border:7px solid transparent; outline:none;
+    background: linear-gradient(#fffaf0,#fffaf0) padding-box,
+      repeating-linear-gradient(45deg,#b3202e 0 12px,#fff 12px 24px) border-box;
+    box-shadow:0 0 0 3px #d9a441, 0 14px 32px rgba(0,0,0,.35); }
+  #win h2 { color:#ffe29a; text-shadow:3px 3px 0 #8f1622; }
+  #win .lead, #win .ok, #win .err { color:#fffaf0; }
+  .garland { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; justify-content:space-around;
+    border-top:3px solid #3f8f5f; pointer-events:none; }
+  .garland i { width:11px; height:17px; border-radius:50%; background:#ff4d4d; color:#ff4d4d; animation:glow 1.6s ease-in-out infinite; }
+  .garland i:nth-child(4n+2) { background:#ffd34d; color:#ffd34d; animation-delay:.4s; }
+  .garland i:nth-child(4n+3) { background:#5ee08a; color:#5ee08a; animation-delay:.8s; }
+  .garland i:nth-child(4n) { background:#63b3ff; color:#63b3ff; animation-delay:1.2s; }
+  @keyframes glow { 50% { box-shadow:0 0 12px 5px currentColor; } }
+  .hill { position:fixed; left:0; right:0; bottom:0; text-align:center; font-size:30px; white-space:nowrap; overflow:hidden; pointer-events:none; z-index:1; }
+  #float { display:none; }
+  #intro .snow { display:none; }
+  #sky { z-index:200; }
+  #win, #intro { padding-bottom:48px; }
+  @media (prefers-reduced-motion:reduce) { .garland i { animation:none; } }
+</style>
+<div class="garland" aria-hidden="true"></div>
+<div class="hill" aria-hidden="true">🎄⛄🎁🦌🎄🛷🎅🎄🎁⛄🎄</div>
+<div class="snow" id="sky" aria-hidden="true"></div>
+<script>
+  document.querySelector('.garland').innerHTML = '<i></i>'.repeat(16);
+  for (let i = 0; i < 34; i++) {
+    const s = document.createElement('span');
+    s.textContent = i % 7 ? '❄' : '✨';
+    s.style.cssText = `left:${Math.random()*100}vw;font-size:${9+Math.random()*16}px;animation-duration:${8+Math.random()*9}s;animation-delay:${-Math.random()*16}s`;
+    document.getElementById('sky').appendChild(s);
+  }
+</script>
 </body>
 </html>
