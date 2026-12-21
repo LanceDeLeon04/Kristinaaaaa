@@ -71,10 +71,10 @@ button{font-family:inherit;font-weight:700;border:none;cursor:pointer;border-rad
 <body>
 <div class="float" id="float"></div>
 <div class="card">
-  <div class="bow">🎅</div>
+  <div class="bow">🎀</div>
   <h1>Tinaaaaa, wanna hang out after your hibernation period?</h1>
   <p class="sub">Santa says it’s time to wake up 🐻🎄✨</p>
-  <div class="buttons"><button id="yes">Yes 🎄</button><button id="no">No ❄️</button></div>
+  <div class="buttons"><button id="yes">Yes 💖</button><button id="no">No 💔</button></div>
 </div>
 <div id="win">
   <div class="sheet" id="formView">
@@ -147,7 +147,7 @@ for (let i = 0; i < 28; i++) {
 }
 
 const yes = $('yes'), no = $('no'), win = $('win');
-const noLines = ['No 🙈','Oops 🫣','Missed the button 💨','Hehe ☃️','Try again ✨','So close 😆','Nope 🎁','Whoops 🦌'];
+const noLines = ['No 🙈','Oops 🫣','Missed the button 💨','Hehe 🌸','Try again ✨','So close 😆','Nope 🎀','Whoops 🦋'];
 let dodges = 0;
 const MAX = 8;
 
@@ -160,7 +160,7 @@ function dodge(e) {
     yes.classList.add('full');
     yes.style.fontSize = '';
     yes.style.padding = '';
-    yes.textContent = 'YES 🎄';
+    yes.textContent = 'YES 💖';
     no.style.display = 'none';
     return;
   }
@@ -286,7 +286,7 @@ $('confirm').addEventListener('click', () => {
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({
       access_key: 'c84c85b7-caae-4fec-9a91-65785cc5ce56',
-      subject: 'Tina answered YES 🎄 Christmas Gala',
+      subject: 'Tina answered YES 💖 Christmas Gala',
       from_name: 'Kristinaaaaa RSVP',
       Name: 'Tina', Date: dateStr, Time: timeStr, Plan: plan, 'Pick-up': pickText
     })
@@ -319,49 +319,19 @@ $('share').addEventListener('click', async () => {
   $('copied').hidden = false;
 });
 </script>
-<!-- ===== CHRISTMAS SLIDES: paste this whole block right above <style>
-  body, #win, #intro { background: radial-gradient(circle at 50% 0,#21664a,#0b2a20 75%); }
-  .card, .panel, .ticket, .note { border:7px solid transparent; outline:none;
-    background: linear-gradient(#fffaf0,#fffaf0) padding-box,
-      repeating-linear-gradient(45deg,#b3202e 0 12px,#fff 12px 24px) border-box;
-    box-shadow:0 0 0 3px #d9a441, 0 14px 32px rgba(0,0,0,.35); }
-  #win h2 { color:#ffe29a; text-shadow:3px 3px 0 #8f1622; }
-  #win .lead, #win .ok, #win .err { color:#fffaf0; }
-  .garland { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; justify-content:space-around;
-    border-top:3px solid #3f8f5f; pointer-events:none; }
-  .garland i { width:11px; height:17px; border-radius:50%; background:#ff4d4d; color:#ff4d4d; animation:glow 1.6s ease-in-out infinite; }
-  .garland i:nth-child(4n+2) { background:#ffd34d; color:#ffd34d; animation-delay:.4s; }
-  .garland i:nth-child(4n+3) { background:#5ee08a; color:#5ee08a; animation-delay:.8s; }
-  .garland i:nth-child(4n) { background:#63b3ff; color:#63b3ff; animation-delay:1.2s; }
-  @keyframes glow { 50% { box-shadow:0 0 12px 5px currentColor; } }
-  .hill { position:fixed; left:0; right:0; bottom:0; text-align:center; font-size:30px; white-space:nowrap; overflow:hidden; pointer-events:none; z-index:1; }
-  #float { display:none; }
-  #intro .snow { display:none; }
-  #sky { z-index:200; }
-  #win, #intro { padding-bottom:48px; }
-  @media (prefers-reduced-motion:reduce) { .garland i { animation:none; } }
-</style>
-<div class="garland" aria-hidden="true"></div>
-<div class="hill" aria-hidden="true">🎄⛄🎁🦌🎄🛷🎅🎄🎁⛄🎄</div>
-<div class="snow" id="sky" aria-hidden="true"></div>
-<script>
-  document.querySelector('.garland').innerHTML = '<i></i>'.repeat(16);
-  for (let i = 0; i < 34; i++) {
-    const s = document.createElement('span');
-    s.textContent = i % 7 ? '❄' : '✨';
-    s.style.cssText = `left:${Math.random()*100}vw;font-size:${9+Math.random()*16}px;animation-duration:${8+Math.random()*9}s;animation-delay:${-Math.random()*16}s`;
-    document.getElementById('sky').appendChild(s);
-  }
-</script>
-</body> ===== -->
+<!-- ===== CHRISTMAS SLIDES: paste this whole block right above </body> ===== -->
 <style>
-  :root { --pink:#d9a441; --hot:#b3202e; --blush:#fdeaea; --lilac:#d5ead9; --cream:#fffaf0; --text:#1f5138; }
-  body { background:linear-gradient(160deg,#fffaf0,#e3f0e4); }
-  #win { background:linear-gradient(160deg,#fdeaea,#d5ead9); }
-  #yes, .confirm { background:#b3202e; box-shadow:0 6px 0 #75101b; }
-  #yes:active, .confirm:active { box-shadow:0 2px 0 #75101b; }
-  .mayor.on { background:#fff3d6; }
-  .err { color:#b3202e; }
+  #intro { --pink:#d9a441; --hot:#b3202e; --text:#1f5138; color:var(--text); }
+  body { background:radial-gradient(circle at 15% 20%,#ffd1e6 0,transparent 45%),radial-gradient(circle at 85% 80%,#e9d5ff 0,transparent 45%),linear-gradient(160deg,#fff7fb,#ffe3ee); }
+  #win { background:linear-gradient(160deg,#ffd1e6,#e9d5ff); }
+  #yes, .confirm { background:linear-gradient(135deg,#ff5c9e,#ff8fb8); box-shadow:0 6px 0 #d63a7f,0 10px 20px rgba(255,92,158,.4); }
+  #intro .confirm { background:#b3202e; box-shadow:0 6px 0 #75101b; }
+  .mayor.on { background:#ffe3ee; }
+  .err { color:#d63a7f; }
+  .card { box-shadow:0 12px 40px rgba(255,92,158,.25); }
+  .card::before, .card::after { position:absolute; top:-16px; font-size:30px; }
+  .card::before { content:'🎄'; left:12px; }
+  .card::after { content:'🎁'; right:12px; }
 
   #intro { position:fixed; inset:0; z-index:80; overflow-y:auto; display:flex; flex-direction:column; align-items:center;
     padding:24px 16px; text-align:center; background:radial-gradient(circle at 50% 0,#1f6145,#0c2e22 75%); }
@@ -434,45 +404,33 @@ $('share').addEventListener('click', async () => {
   }
 
   // Christmas decorations on the question page
-  const xmas = ['🎄','🎁','❄️','✨','⭐','🔔','🍬','❤️'];
+  const xmas = ['💖','🌸','✨','🎀','💕','🩷','🦋','💗','🎄','❄️'];
   document.querySelectorAll('#float span').forEach((s, i) => s.textContent = xmas[i % xmas.length]);
-  document.querySelector('.bow').textContent = '🎄';
+  document.querySelector('.bow').textContent = '🎀';
 })();
 </script>
 <!-- ===== END CHRISTMAS SLIDES ===== -->
-<style>
-  body, #win, #intro { background: radial-gradient(circle at 50% 0,#21664a,#0b2a20 75%); }
-  .card, .panel, .ticket, .note { border:7px solid transparent; outline:none;
-    background: linear-gradient(#fffaf0,#fffaf0) padding-box,
-      repeating-linear-gradient(45deg,#b3202e 0 12px,#fff 12px 24px) border-box;
-    box-shadow:0 0 0 3px #d9a441, 0 14px 32px rgba(0,0,0,.35); }
-  #win h2 { color:#ffe29a; text-shadow:3px 3px 0 #8f1622; }
-  #win .lead, #win .ok, #win .err { color:#fffaf0; }
-  .garland { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; justify-content:space-around;
-    border-top:3px solid #3f8f5f; pointer-events:none; }
-  .garland i { width:11px; height:17px; border-radius:50%; background:#ff4d4d; color:#ff4d4d; animation:glow 1.6s ease-in-out infinite; }
-  .garland i:nth-child(4n+2) { background:#ffd34d; color:#ffd34d; animation-delay:.4s; }
-  .garland i:nth-child(4n+3) { background:#5ee08a; color:#5ee08a; animation-delay:.8s; }
-  .garland i:nth-child(4n) { background:#63b3ff; color:#63b3ff; animation-delay:1.2s; }
-  @keyframes glow { 50% { box-shadow:0 0 12px 5px currentColor; } }
-  .hill { position:fixed; left:0; right:0; bottom:0; text-align:center; font-size:30px; white-space:nowrap; overflow:hidden; pointer-events:none; z-index:1; }
-  #float { display:none; }
-  #intro .snow { display:none; }
-  #sky { z-index:200; }
-  #win, #intro { padding-bottom:48px; }
-  @media (prefers-reduced-motion:reduce) { .garland i { animation:none; } }
-</style>
-<div class="garland" aria-hidden="true"></div>
-<div class="hill" aria-hidden="true">🎄⛄🎁🦌🎄🛷🎅🎄🎁⛄🎄</div>
-<div class="snow" id="sky" aria-hidden="true"></div>
+<audio id="music" src="xmasmusic.mp3" autoplay loop preload="auto"></audio>
+<button type="button" id="mute" aria-label="Mute music" style="position:fixed;right:10px;top:50%;z-index:300;width:46px;height:46px;border-radius:50%;background:#fffaf0;border:3px solid #b3202e;font-size:20px">🔊</button>
 <script>
-  document.querySelector('.garland').innerHTML = '<i></i>'.repeat(16);
-  for (let i = 0; i < 34; i++) {
-    const s = document.createElement('span');
-    s.textContent = i % 7 ? '❄' : '✨';
-    s.style.cssText = `left:${Math.random()*100}vw;font-size:${9+Math.random()*16}px;animation-duration:${8+Math.random()*9}s;animation-delay:${-Math.random()*16}s`;
-    document.getElementById('sky').appendChild(s);
-  }
+(() => {
+  const music = document.getElementById('music'), btn = document.getElementById('mute');
+  const start = () => music.play().catch(() => {});
+  const events = ['pointerup', 'touchend', 'click', 'keydown'];
+  // if the browser blocks autoplay, start on her first tap
+  const firstTap = e => {
+    if (e.target !== btn) start();
+  };
+  events.forEach(n => document.addEventListener(n, firstTap, true));
+  music.addEventListener('playing', () => events.forEach(n => document.removeEventListener(n, firstTap, true)), { once: true });
+  btn.onclick = () => {
+    music.muted = !music.muted;
+    btn.textContent = music.muted ? '🔇' : '🔊';
+    btn.setAttribute('aria-label', music.muted ? 'Unmute music' : 'Mute music');
+    start();
+  };
+  start();
+})();
 </script>
 </body>
 </html>
