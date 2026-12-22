@@ -355,21 +355,21 @@ $('share').addEventListener('click', async () => {
       <h2>Merry Christmas, Tina!</h2>
       <p>Thank you for the gift of friendship this 2026! 🎁</p>
     </section>
-    <section class="slide long" hidden>
-      <p>Well actually, I've been regularly attending Simbang Gabi, sometimes even both morning and evening Masses pa nga e, and one thing I've made sure to do is ma-include ka and your well-being in my prayers.</p>
-      <p>I pray that God continues to guide you, protect you, and bless you with all the good things you deserve. And if there's anything I can do to make things a little easier for you, whether it's Wi-Fi vouchers, help with your labs, connections, academics-related stuff, or simply someone to talk to and hang out with, please please don't hesitate to reach out kahit sinasabi mo lagi na nahihiya ka HAHAHA I'm always happy to help!</p>
+    <section class="slide" hidden>
+      <h2>You’re in my prayers</h2>
+      <p>I’ve been going to Simbang Gabi, minsan morning and evening pa nga, and I always include you and your well-being. May God guide, protect and bless you.</p>
     </section>
-    <section class="slide long" hidden>
-      <p>Sabi nga ni Father, Christmas is about Joy, Hope, Peace, and Love. And I hope you get to experience all four, not just this Christmas season, but throughout your life.</p>
-      <p>Joy, because you deserve countless reasons to smile, even in the simplest moments.</p>
-      <p>Hope, because I hope you never run out of beautiful things to look forward to, even when things don't go as planned.</p>
+    <section class="slide" hidden>
+      <h2>I’m here for you</h2>
+      <p>Wi-Fi vouchers, labs, connections, acads, or just someone to talk to and hang out with? Reach out lang, kahit nahihiya ka HAHAHA. Happy to help!</p>
     </section>
-    <section class="slide long" hidden>
-      <p>Peace, because you deserve a heart and mind that can rest, knowing that you don't have to figure everything out all at once.</p>
-      <p>And Love, because I hope you're always reminded that you are appreciated, valued, and cared for, exactly as you are.</p>
+    <section class="slide" hidden>
+      <p>Sabi nga ni Father, Christmas is about these four. Tap the card 💌</p>
+      <div class="deck" id="deck"><div class="gcard"><h2>Joy</h2><p>May you have countless reasons to smile, even in the simplest moments.</p></div><div class="gcard"><h2>Hope</h2><p>May you never run out of beautiful things to look forward to, even when plans change.</p></div><div class="gcard"><h2>Peace</h2><p>May your heart and mind rest. You don’t have to figure everything out all at once.</p></div><div class="gcard"><h2>Love</h2><p>May you always remember that you’re appreciated, valued and cared for, exactly as you are.</p></div></div>
     </section>
-    <section class="slide long" hidden>
-      <p>Above all, I hope you receive the same kindness and happiness that you bring to the people around you. You deserve all the good things, behhhh!</p>
+    <section class="slide" hidden>
+      <h2>My final wish</h2>
+      <p>May the kindness and happiness you give others come back to you. You deserve all the good things, behhhh!</p>
     </section>
     <div class="dots" id="introDots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
     <div class="row">
@@ -492,6 +492,34 @@ $('share').addEventListener('click', async () => {
   });
 })();
 </script>
-<style>.slide.long p { font-size:16px; font-weight:500; line-height:1.65; margin-bottom:14px; }</style>
+<style>
+  .deck { display:grid; margin:0 8px 30px; cursor:pointer; }
+  .gcard { grid-area:1/1; background:#fff; border:3px solid #d9a441; border-radius:20px; padding:22px 16px 4px; box-shadow:0 8px 18px rgba(31,81,56,.18); transition:transform .45s, opacity .45s; }
+</style>
+<script>
+(() => {
+  const deck = document.getElementById('deck'), cards = [...deck.children], slide = deck.closest('.slide');
+  let top = 0;
+  function draw() {
+    cards.forEach((c, i) => {
+      const d = i - top;
+      c.style.zIndex = 10 - i;
+      c.style.opacity = d < 0 ? 0 : 1;
+      c.style.transform = d < 0 ? 'translateX(-120%) rotate(-14deg)' : `translateY(${d * 7}px) rotate(${d ? (d % 2 ? 3 : -3) : 0}deg)`;
+      c.setAttribute('aria-hidden', d !== 0);
+    });
+  }
+  deck.addEventListener('click', () => {
+    if (top < cards.length - 1) { top++; draw(); }
+  });
+  // Next and Back move through the cards before changing slides
+  document.addEventListener('click', e => {
+    if (slide.hidden) return;
+    const step = e.target.id === 'introNext' ? 1 : e.target.id === 'introBack' ? -1 : 0;
+    if (step && cards[top + step]) { e.stopPropagation(); top += step; draw(); }
+  }, true);
+  draw();
+})();
+</script>
 </body>
 </html>
